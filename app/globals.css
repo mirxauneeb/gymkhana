@@ -1,26 +1,168 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ─────────────────────────────────────────────
+   GYMKHANA DESIGN TOKENS
+   Charcoal · Cream · Deep Green · Brass
+   ───────────────────────────────────────────── */
+@theme {
+  /* Colors */
+  --color-char-950: #12100d;
+  --color-char-900: #171512;
+  --color-char-850: #1d1a16;
+  --color-char-800: #24201b;
+  --color-char-700: #322d26;
+  --color-char-600: #4a443a;
+
+  --color-cream-50: #faf6ee;
+  --color-cream-100: #f4ede1;
+  --color-cream-200: #eadfcc;
+  --color-cream-300: #dccdb2;
+  --color-cream-400: #c2ad8b;
+
+  --color-green-900: #16231c;
+  --color-green-800: #1e3128;
+  --color-green-700: #274235;
+  --color-green-600: #345548;
+
+  --color-brass-300: #d8bd7f;
+  --color-brass-400: #c9a95e;
+  --color-brass-500: #b8944a;
+  --color-brass-600: #96763a;
+
+  --color-earth-500: #8a6f4d;
+
+  /* Typography */
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-karla), "Karla", system-ui, sans-serif;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Shadows */
+  --shadow-lift: 0 20px 40px -18px rgb(0 0 0 / 0.55);
+  --shadow-glow: 0 0 40px -8px rgb(201 169 94 / 0.35);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  scroll-behavior: smooth;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-char-900);
+  color: var(--color-cream-100);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-brass-500);
+  color: var(--color-char-950);
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--color-brass-400);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Grain overlay */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Section eyebrow */
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-brass-400);
+  font-weight: 600;
+}
+
+/* Decorative divider */
+.divider-brass {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgb(201 169 94 / 0.5),
+    transparent
+  );
+}
+
+/* Hide scrollbar for chip rows */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Slow ken-burns zoom for hero media */
+@keyframes kenburns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.08);
+  }
+}
+.animate-kenburns {
+  animation: kenburns 18s ease-out forwards;
+}
+
+/* Ambient float for decorative blobs */
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(24px, -30px, 0);
+  }
+}
+.animate-floaty {
+  animation: floaty 14s ease-in-out infinite;
+}
+
+/* Scroll indicator */
+@keyframes scrollpulse {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+.animate-scrollpulse {
+  animation: scrollpulse 2s var(--ease-smooth) infinite;
 }
